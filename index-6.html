@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arun Kirana Store</title>
+<style>
+  :root{
+    --cream:#FFF8E7;
+    --board-green:#0B4D3A;
+    --board-green-dark:#08392A;
+    --mustard:#E8A33D;
+    --brick:#C1440E;
+    --brick-dark:#9A3609;
+    --ink:#1F2A24;
+    --paper:#FFFDF7;
+    --gold-line:#D4A017;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    font-family: 'Segoe UI', Verdana, sans-serif;
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle at 20px 20px, rgba(11,77,58,0.05) 2px, transparent 2px);
+    background-size: 40px 40px;
+    color: var(--ink);
+  }
+
+  /* ---------- HERO / SHOP BOARD ---------- */
+  .shop-board{
+    background: linear-gradient(180deg, var(--board-green) 0%, var(--board-green-dark) 100%);
+    border-bottom: 10px solid var(--mustard);
+    padding: 40px 20px 50px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .shop-board::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border: 3px dashed rgba(232,163,61,0.5);
+    pointer-events:none;
+  }
+  .shop-board h1{
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--mustard);
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    letter-spacing: 2px;
+    margin: 10px 0 6px;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.35);
+  }
+  .shop-board .tagline{
+    color: var(--paper);
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight:600;
+    margin:0;
+  }
+  .shop-board .sub{
+    color: #d8ecdf;
+    font-size: 1.1rem;
+    margin-top:14px;
+  }
+  .badge-row{
+    margin-top:22px;
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .badge{
+    background: var(--mustard);
+    color: var(--board-green-dark);
+    font-weight:700;
+    font-size:1.05rem;
+    padding:10px 18px;
+    border-radius: 30px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.25);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+  }
+  .section-title{
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--board-green-dark);
+    border-left: 8px solid var(--brick);
+    padding-left: 16px;
+    margin-bottom: 30px;
+    font-weight:800;
+  }
+
+  /* ---------- PRODUCTS ---------- */
+  .search-bar{
+    width:100%;
+    padding:16px 20px;
+    font-size:1.2rem;
+    border:3px solid var(--board-green);
+    border-radius:12px;
+    margin-bottom:30px;
+    background: var(--paper);
+  }
+  .category-tabs{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+  }
+  .cat-btn{
+    padding:10px 20px;
+    font-size:1.05rem;
+    font-weight:700;
+    border:2px solid var(--board-green);
+    background: var(--paper);
+    color: var(--board-green-dark);
+    border-radius:30px;
+    cursor:pointer;
+  }
+  .cat-btn.active{
+    background: var(--board-green);
+    color: var(--mustard);
+  }
+
+  .product-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap:22px;
+  }
+  .product-card{
+    background: var(--paper);
+    border:2px solid #ddd0a8;
+    border-radius:14px;
+    padding:20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .product-card h3{
+    margin:0;
+    font-size:1.35rem;
+    color: var(--ink);
+  }
+  .unit-price{
+    font-size:1.1rem;
+    color: var(--brick-dark);
+    font-weight:700;
+  }
+  .qty-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:6px;
+    flex-wrap:wrap;
+  }
+  .qty-row label{
+    font-size:1rem;
+    font-weight:600;
+  }
+  .qty-row input{
+    width:90px;
+    padding:10px;
+    font-size:1.15rem;
+    border:2px solid var(--board-green);
+    border-radius:8px;
+    text-align:center;
+  }
+  .qty-unit{
+    font-size:1rem;
+    font-weight:700;
+    color: var(--board-green-dark);
+  }
+  .unit-select{
+    padding:10px 8px;
+    font-size:1.05rem;
+    font-weight:700;
+    border:2px solid var(--board-green);
+    border-radius:8px;
+    background: var(--paper);
+    color: var(--board-green-dark);
+  }
+  .variant-select{
+    width:100%;
+    padding:12px 14px;
+    font-size:1.05rem;
+    font-weight:600;
+    border:2px solid var(--mustard);
+    border-radius:10px;
+    background: linear-gradient(180deg, #fffef9 0%, #fdf6e3 100%);
+    color: var(--board-green-dark);
+    cursor:pointer;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230B4D3A'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+  }
+  .variant-select:focus{
+    outline:none;
+    border-color: var(--board-green);
+  }
+  .variant-label{
+    font-weight:700;
+    font-size:0.95rem;
+    color: var(--board-green-dark);
+    margin-bottom:2px;
+    display:block;
+  }
+  .qty-hint{
+    font-size:0.85rem;
+    color:#777;
+    margin-top:-4px;
+  }
+  .line-total{
+    font-size:1.2rem;
+    font-weight:800;
+    color: var(--board-green-dark);
+    background: #eef7f0;
+    padding:8px 10px;
+    border-radius:8px;
+  }
+  .add-btn{
+    margin-top:auto;
+    background: var(--brick);
+    color:white;
+    border:none;
+    padding:12px;
+    font-size:1.1rem;
+    font-weight:700;
+    border-radius:10px;
+    cursor:pointer;
+  }
+  .add-btn:hover{ background: var(--brick-dark); }
+  .add-btn.added{ background: var(--board-green); }
+
+  /* ---------- CART BAR ---------- */
+  .cart-bar{
+    position: sticky;
+    bottom: 0;
+    background: var(--board-green-dark);
+    color: var(--mustard);
+    padding: 16px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:1.2rem;
+    font-weight:700;
+    border-top: 5px solid var(--mustard);
+    z-index: 50;
+  }
+  .cart-bar button{
+    background: var(--mustard);
+    color: var(--board-green-dark);
+    border:none;
+    padding:12px 26px;
+    font-size:1.15rem;
+    font-weight:800;
+    border-radius:10px;
+    cursor:pointer;
+  }
+
+  /* ---------- ORDER FORM (MODAL) ---------- */
+  .modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background: rgba(0,0,0,0.6);
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background: var(--paper);
+    border-radius:16px;
+    max-width:560px;
+    width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:30px;
+    border-top: 8px solid var(--brick);
+  }
+  .modal-box h2{
+    margin-top:0;
+    color: var(--board-green-dark);
+    font-size:1.8rem;
+  }
+  .order-list{
+    background:#f7f2df;
+    border-radius:10px;
+    padding:14px;
+    margin-bottom:20px;
+    font-size:1.05rem;
+  }
+  .order-list div{ padding:4px 0; display:flex; justify-content:space-between;}
+  .order-total{
+    font-weight:800;
+    font-size:1.3rem;
+    border-top:2px dashed #c9b877;
+    margin-top:8px;
+    padding-top:10px;
+  }
+  .form-field{ margin-bottom:16px; }
+  .form-field label{
+    display:block;
+    font-weight:700;
+    margin-bottom:6px;
+    font-size:1.05rem;
+  }
+  .form-field input, .form-field textarea{
+    width:100%;
+    padding:12px;
+    font-size:1.05rem;
+    border:2px solid var(--board-green);
+    border-radius:8px;
+    font-family: inherit;
+  }
+  .submit-order-btn{
+    width:100%;
+    background: var(--brick);
+    color:white;
+    border:none;
+    padding:16px;
+    font-size:1.25rem;
+    font-weight:800;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .delivery-info-box{
+    background:#eef7f0;
+    border:2px dashed var(--board-green);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:16px;
+    font-size:1.02rem;
+    font-weight:600;
+    color: var(--board-green-dark);
+  }
+  .delivery-info-box div{ display:flex; justify-content:space-between; padding:2px 0;}
+  .delivery-info-box .grand-total{
+    font-size:1.2rem;
+    font-weight:800;
+    border-top:2px dashed #9fc7ab;
+    margin-top:6px;
+    padding-top:8px;
+  }
+  .pay-option-row{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .pay-radio{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: var(--paper);
+    border:2px solid var(--board-green);
+    border-radius:10px;
+    padding:12px 14px;
+    font-weight:600;
+    font-size:1.05rem;
+    cursor:pointer;
+  }
+  .pay-radio input{ width:18px; height:18px; }
+  .upi-box{
+    text-align:center;
+    background:#f7f2df;
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:16px;
+  }
+  .upi-qr-img{
+    max-width:220px;
+    width:100%;
+    border-radius:10px;
+    border:3px solid var(--board-green);
+  }
+  .submit-order-btn:hover{ background: var(--brick-dark); }
+  .close-modal{
+    float:right;
+    background:none;
+    border:none;
+    font-size:1.6rem;
+    cursor:pointer;
+    color: var(--ink);
+  }
+  .success-box{
+    display:none;
+    text-align:center;
+    padding:20px;
+  }
+  .success-box.open{ display:block; }
+  .success-box .tick{
+    font-size:4rem;
+    color: var(--board-green);
+  }
+  .success-box h3{ color: var(--board-green-dark); font-size:1.5rem; }
+  .success-box p{ font-size:1.1rem; }
+
+  /* ---------- HELP CENTER ---------- */
+  .help-box{
+    background: var(--board-green);
+    color: var(--paper);
+    border-radius:16px;
+    padding:30px;
+    text-align:center;
+  }
+  .help-box h2{ color: var(--mustard); margin-top:0; font-size:2rem;}
+  .help-box a{
+    display:inline-block;
+    background: var(--mustard);
+    color: var(--board-green-dark);
+    font-weight:800;
+    font-size:1.4rem;
+    padding:14px 30px;
+    border-radius:12px;
+    text-decoration:none;
+    margin-top:14px;
+  }
+  .help-box .sub-note{ font-size:1.05rem; margin-top:14px; color:#e3f0e6;}
+
+  /* ---------- MAP ---------- */
+  .map-wrap{
+    border:4px solid var(--board-green);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .map-wrap iframe{
+    width:100%;
+    height:380px;
+    border:0;
+    display:block;
+  }
+
+  /* ---------- RATINGS ---------- */
+  .rating-summary{
+    text-align:center;
+    margin-bottom:30px;
+  }
+  .stars-big{
+    font-size:2.6rem;
+    color: var(--mustard);
+    letter-spacing:6px;
+  }
+  .rating-summary p{ font-size:1.2rem; font-weight:700; }
+  .rate-form{
+    background: var(--paper);
+    border-radius:14px;
+    padding:24px;
+    max-width:500px;
+    margin:0 auto;
+    border:2px solid #ddd0a8;
+    text-align:center;
+  }
+  .star-input{
+    font-size:2.4rem;
+    cursor:pointer;
+    color:#ccc;
+    margin-bottom:16px;
+  }
+  .star-input span{ transition: color 0.15s; }
+  .star-input span.filled{ color: var(--mustard); }
+  .review-list{
+    max-width:700px;
+    margin: 30px auto 0;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .review-item{
+    background: var(--paper);
+    border-left:5px solid var(--mustard);
+    border-radius:8px;
+    padding:14px 18px;
+  }
+  .review-item .stars{ color: var(--mustard); font-size:1.2rem; }
+  .review-item .name{ font-weight:700; margin-top:4px; }
+  .review-item .text{ margin-top:4px; color:#444; }
+
+  footer{
+    background: var(--board-green-dark);
+    color: #cfe4d5;
+    text-align:center;
+    padding:24px;
+    font-size:1rem;
+  }
+
+  @media (max-width: 600px){
+    .cart-bar{ flex-direction:column; align-items:stretch; text-align:center;}
+    .cart-bar button{ width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="shop-board">
+  <h1>अरुण किराना स्टोर</h1>
+  <p class="tagline">ARUN KIRANA STORE</p>
+  <p class="sub">आपके घर का हर सामान, एक ही जगह</p>
+  <div class="badge-row">
+    <div class="badge">✔ ताज़ा सामान</div>
+    <div class="badge">✔ सही दाम</div>
+    <div class="badge">✔ घर बैठे बुकिंग</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <h2 class="section-title">हमारा सामान (Products)</h2>
+  <input type="text" class="search-bar" id="searchBox" placeholder="🔍 सामान खोजें... (जैसे: चावल, तेल, चीनी)">
+
+  <div class="category-tabs" id="categoryTabs"></div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cartBar">
+  <span id="cartSummary">🛒 कार्ट खाली है</span>
+  <button id="openOrderBtn">आगे बढ़ें (Book करें)</button>
+</div>
+
+<!-- HELP CENTER -->
+<section id="help">
+  <div class="help-box">
+    <h2>📞 Help Center</h2>
+    <p>किसी भी सहायता के लिए दुकान मालिक को सीधे कॉल या मैसेज करें</p>
+    <a href="tel:9793195778">Call: 97931 95778</a>
+    <div class="sub-note" style="margin-top:14px;">📩 Enquiry के लिए: <a href="tel:9161797377" style="font-weight:700;">91617 97377</a></div>
+    <div class="sub-note">समय: सुबह 7:00 बजे से रात 9:00 बजे तक खुला</div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="location">
+  <h2 class="section-title">दुकान की लोकेशन (Live Map)</h2>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.openstreetmap.org/export/embed.html?bbox=77.15%2C28.60%2C77.25%2C28.70&layer=mapnik&marker=28.65%2C77.20"
+      loading="lazy">
+    </iframe>
+  </div>
+  <p style="text-align:center; margin-top:12px; font-size:1.05rem;">
+    📍 सटीक लोकेशन के लिए ऊपर दिए नंबर पर कॉल करें
+  </p>
+</section>
+
+<!-- RATINGS -->
+<section id="ratings">
+  <h2 class="section-title">ग्राहकों की राय (Ratings & Reviews)</h2>
+  <div class="rating-summary">
+    <div class="stars-big" id="avgStars">★★★★★</div>
+    <p id="avgText">5.0 / 5 — बहुत बढ़िया दुकान!</p>
+  </div>
+
+  <div class="rate-form">
+    <h3 style="margin-top:0;">अपनी रेटिंग दें</h3>
+    <div class="star-input" id="starInput">
+      <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+    </div>
+    <div class="form-field">
+      <input type="text" id="reviewName" placeholder="आपका नाम">
+    </div>
+    <div class="form-field">
+      <textarea id="reviewText" rows="3" placeholder="अपना अनुभव लिखें..."></textarea>
+    </div>
+    <button class="submit-order-btn" id="submitReviewBtn">रेटिंग जमा करें</button>
+  </div>
+
+  <div class="review-list" id="reviewList"></div>
+</section>
+
+<footer>
+  Arun Kirana Store — आपके भरोसे की दुकान | Help: 97931 95778
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal-box">
+    <button class="close-modal" id="closeModalBtn">✕</button>
+
+    <div id="orderFormView">
+      <h2>अपना ऑर्डर पक्का करें</h2>
+      <div class="order-list" id="orderItemsList"></div>
+
+      <div class="form-field">
+        <label>आपका नाम</label>
+        <input type="text" id="custName" placeholder="अपना पूरा नाम लिखें">
+      </div>
+      <div class="form-field">
+        <label>मोबाइल नंबर</label>
+        <input type="tel" id="custPhone" placeholder="10 अंकों का मोबाइल नंबर">
+      </div>
+      <div class="form-field">
+        <label>डिलीवरी लोकेशन / पता (कहाँ देना है)</label>
+        <textarea id="custAddress" rows="3" placeholder="अपना पूरा पता लिखें - घर नंबर, गली, गाँव/शहर"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label>दुकान से दूरी (Distance in KM)</label>
+        <input type="number" id="custDistance" min="0" step="0.1" placeholder="जैसे: 1.5">
+        <div class="qty-hint">1 किलोमीटर तक डिलीवरी फ्री है। उसके बाद ₹30 प्रति किलोमीटर + GST लगेगा।</div>
+      </div>
+
+      <div class="delivery-info-box" id="deliveryInfoBox"></div>
+
+      <div class="form-field">
+        <label>भुगतान का तरीका (Payment Method)</label>
+        <div class="pay-option-row">
+          <label class="pay-radio"><input type="radio" name="payMethod" value="COD" checked> Cash on Delivery (COD)</label>
+          <label class="pay-radio"><input type="radio" name="payMethod" value="UPI"> UPI (Scanner से पेमेंट)</label>
+        </div>
+      </div>
+
+      <div class="upi-box" id="upiBox" style="display:none;">
+        <p style="font-weight:700; margin-bottom:8px;">नीचे QR कोड स्कैन करके पेमेंट करें:</p>
+        <img src="upi-qr.jpg" alt="UPI QR Code" class="upi-qr-img">
+        <p style="margin-top:8px;">UPI ID: <b>9793195778-2@naviaxis</b></p>
+        <p style="font-size:0.95rem; color:#555;">पेमेंट करने के बाद स्क्रीनशॉट WhatsApp पर भेज दें: 97931 95778</p>
+      </div>
+
+      <button class="submit-order-btn" id="confirmOrderBtn">✅ ऑर्डर बुक करें</button>
+    </div>
+
+    <div class="success-box" id="successView">
+      <div class="tick">✔️</div>
+      <h3>माफ़ आपका सामान बुक हो गया है!</h3>
+      <p>दुकान मालिक को आपके ऑर्डर का मैसेज भेज दिया गया है। वो जल्द ही आपसे संपर्क करेंगे।</p>
+      <p style="font-weight:700;">किसी जल्दी की जरूरत हो तो कॉल करें: <a href="tel:9793195778">97931 95778</a></p>
+      <button class="submit-order-btn" id="closeSuccessBtn">ठीक है</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------------- PRODUCT DATA ----------------
+// type: "weight" -> priced per kg/litre, customer can enter in ग्राम/मिली या किलो/लीटर
+// type: "piece"  -> priced per piece/packet, customer enters simple count (1, 2, 3...)
+const products = [
+  // ---- तेल (कंपनी/प्रकार चुनने का ऑप्शन - Select से चुनें, रेट अपने आप बदलेगी) ----
+  {id:1, name:"तेल (Cooking Oil)", cat:"तेल", unit:"लीटर", type:"weight", hasVariants:true, variants:[
+    {name:"Fortune Sunflower Oil", price:180},
+    {name:"Fortune Soyabean Oil", price:160},
+    {name:"बैल कोंडली तेल (Bail Kondli)", price:190},
+    {name:"सरसों तेल (Mustard Oil)", price:155},
+    {name:"सोयाबीन तेल (सामान्य)", price:130},
+    {name:"आँवला तेल (Amla Hair Oil)", price:210},
+    {name:"बादाम तेल (Almond Oil)", price:350},
+    {name:"नारियल तेल (Coconut Oil)", price:200},
+    {name:"तिल का तेल (Til/Sesame Oil)", price:240},
+    {name:"वनस्पति घी (Vanaspati)", price:165}
+  ]},
+  {id:5, name:"गेहूं का आटा (Wheat Atta) 5kg", cat:"अनाज", price:40, unit:"किलो", type:"weight"},
+  {id:6, name:"अरहर दाल (Arhar/Toor Dal)", cat:"दाल", price:120, unit:"किलो", type:"weight"},
+  {id:7, name:"मसूर दाल (Masoor Dal)", cat:"दाल", price:80, unit:"किलो", type:"weight"},
+  {id:8, name:"काली मसूर दाल (Kali Masoor Dal)", cat:"दाल", price:90, unit:"किलो", type:"weight"},
+  {id:9, name:"पीली मूंग दाल (Peeli Moong Dal)", cat:"दाल", price:100, unit:"किलो", type:"weight"},
+  {id:10, name:"उड़द दाल (Urad Dal)", cat:"दाल", price:130, unit:"किलो", type:"weight"},
+  {id:11, name:"मूंगफली (Groundnut/Peanuts)", cat:"राशन", price:50, unit:"किलो", type:"weight"},
+  {id:12, name:"राजमा (Rajma)", cat:"दाल", price:60, unit:"किलो", type:"weight"},
+  {id:13, name:"नमक (Salt - खुला)", cat:"राशन", price:45, unit:"किलो", type:"weight"},
+  {id:15, name:"Tata नमक 1kg", cat:"राशन", price:30, unit:"पीस", type:"piece"},
+
+  // ---- अन्य आम किराना सामान (कानपुर के सामान्य बाज़ार भाव) ----
+  {id:17, name:"चावल - सामान्य (Rice - Regular)", cat:"अनाज", price:45, unit:"किलो", type:"weight"},
+  {id:18, name:"चावल - बासमती (Basmati Rice)", cat:"अनाज", price:90, unit:"किलो", type:"weight"},
+  {id:19, name:"चना दाल (Chana Dal)", cat:"दाल", price:85, unit:"किलो", type:"weight"},
+  {id:20, name:"चीनी (Sugar)", cat:"राशन", price:44, unit:"किलो", type:"weight"},
+  {id:23, name:"हल्दी पाउडर (Turmeric Powder)", cat:"मसाला", price:220, unit:"किलो", type:"weight"},
+  {id:24, name:"लाल मिर्च पाउडर (Red Chilli Powder)", cat:"मसाला", price:260, unit:"किलो", type:"weight"},
+  {id:25, name:"धनिया पाउडर (Coriander Powder)", cat:"मसाला", price:180, unit:"किलो", type:"weight"},
+  {id:26, name:"जीरा (Cumin/Jeera)", cat:"मसाला", price:350, unit:"किलो", type:"weight"},
+  {id:27, name:"गरम मसाला (Garam Masala)", cat:"मसाला", price:400, unit:"किलो", type:"weight"},
+  {id:28, name:"चाय पत्ती (Tea Leaves)", cat:"राशन", price:280, unit:"किलो", type:"weight"},
+  {id:30, name:"साबुन (Bath Soap)", cat:"घरेलू", price:35, unit:"पीस", type:"piece"},
+  {id:31, name:"शैम्पू (Shampoo)", cat:"घरेलू", unit:"पीस", type:"piece", hasVariants:true, variants:[
+    {name:"Clinic Plus शैम्पू पाउच", price:1},
+    {name:"Sunsilk शैम्पू पाउच", price:1},
+    {name:"Head & Shoulders शैम्पू पाउच", price:1},
+    {name:"Pantene शैम्पू पाउच", price:1},
+    {name:"Dove शैम्पू पाउच", price:1}
+  ]},
+  {id:32, name:"डिटर्जेंट पाउडर 1kg (Detergent Powder)", cat:"घरेलू", price:110, unit:"किलो", type:"weight"},
+  {id:33, name:"डिश वॉश बार (Dishwash Bar)", cat:"घरेलू", price:20, unit:"पीस", type:"piece"},
+  {id:34, name:"आलू (Potato)", cat:"सब्जी", price:22, unit:"किलो", type:"weight"},
+  {id:35, name:"प्याज (Onion)", cat:"सब्जी", price:28, unit:"किलो", type:"weight"},
+  {id:36, name:"लहसुन (Garlic)", cat:"सब्जी", price:200, unit:"किलो", type:"weight"},
+  {id:37, name:"अदरक (Ginger)", cat:"सब्जी", price:120, unit:"किलो", type:"weight"},
+  {id:38, name:"मैगी नूडल्स (Maggi Noodles)", cat:"नाश्ता", price:14, unit:"पैकेट", type:"piece"},
+  {id:39, name:"चायपत्ती वाला दूध पैकेट (Toned Milk Pouch 500ml)", cat:"राशन", price:28, unit:"पीस", type:"piece"},
+  {id:41, name:"पापड़ पैकेट (Papad Pack)", cat:"नाश्ता", price:40, unit:"पैकेट", type:"piece"},
+  {id:42, name:"अगरबत्ती पैकेट (Agarbatti Pack)", cat:"घरेलू", price:10, unit:"पैकेट", type:"piece"},
+  {id:43, name:"माचिस (Matchbox)", cat:"घरेलू", price:1, unit:"पीस", type:"piece"},
+  {id:44, name:"मोमबत्ती पैकेट (Candle Pack)", cat:"घरेलू", price:25, unit:"पैकेट", type:"piece"},
+
+  // ---- बिस्किट (सभी प्रकार - एक ही कार्ड में, Select से चुनें) ----
+  {id:45, name:"बिस्किट (Biscuits)", cat:"नाश्ता", unit:"पैकेट", type:"piece", hasVariants:true, variants:[
+    {name:"Parle-G बिस्किट", price:10},
+    {name:"Britannia Good Day बिस्किट", price:10},
+    {name:"Britannia Marie Gold बिस्किट", price:10},
+    {name:"Britannia Bourbon बिस्किट", price:10},
+    {name:"Britannia Milk Bikis बिस्किट", price:10},
+    {name:"Sunfeast Dark Fantasy बिस्किट", price:10},
+    {name:"Sunfeast Marie Light बिस्किट", price:10},
+    {name:"Hide & Seek बिस्किट", price:10},
+    {name:"Oreo बिस्किट", price:10},
+    {name:"Krackjack बिस्किट", price:10},
+    {name:"Monaco बिस्किट (नमकीन)", price:10},
+    {name:"Bourbon (Priyagold) बिस्किट", price:10},
+    {name:"Tiger बिस्किट (Britannia)", price:10},
+    {name:"50-50 बिस्किट (Britannia)", price:10},
+    {name:"Little Hearts बिस्किट", price:10}
+  ]},
+
+  // ---- टूथपेस्ट / मंजन (सभी प्रकार - एक ही कार्ड में, Select से चुनें) ----
+  {id:60, name:"टूथपेस्ट / मंजन (Toothpaste)", cat:"घरेलू", unit:"पीस", type:"piece", hasVariants:true, variants:[
+    {name:"Colgate Strong Teeth टूथपेस्ट (छोटा) 50g", price:45},
+    {name:"Colgate Strong Teeth टूथपेस्ट (मीडियम) 100g", price:80},
+    {name:"Colgate Strong Teeth टूथपेस्ट (बड़ा) 150g", price:110},
+    {name:"Colgate Strong Teeth टूथपेस्ट (जंबो) 200g", price:140}
+  ]},
+
+  // ---- नमकीन (खुली - रेट प्रति किलो/पैकेट) ----
+  {id:73, name:"आलू भुजिया (खुली)", cat:"नाश्ता", price:120, unit:"किलो", type:"weight"},
+  {id:74, name:"सेव (खुली)", cat:"नाश्ता", price:130, unit:"किलो", type:"weight"},
+  {id:75, name:"मिक्सचर नमकीन (खुली)", cat:"नाश्ता", price:140, unit:"किलो", type:"weight"},
+  {id:76, name:"मूंगदाल नमकीन (खुली)", cat:"नाश्ता", price:150, unit:"किलो", type:"weight"},
+  {id:77, name:"चना जोर गरम (खुली)", cat:"नाश्ता", price:110, unit:"किलो", type:"weight"},
+  {id:78, name:"बीकानेरी भुजिया (खुली)", cat:"नाश्ता", price:160, unit:"किलो", type:"weight"},
+  {id:79, name:"Haldiram नमकीन पैकेट", cat:"नाश्ता", price:30, unit:"पैकेट", type:"piece"},
+  {id:80, name:"Bikaji नमकीन पैकेट", cat:"नाश्ता", price:30, unit:"पैकेट", type:"piece"},
+  {id:81, name:"Lays चिप्स पैकेट", cat:"नाश्ता", price:20, unit:"पैकेट", type:"piece"},
+  {id:82, name:"Kurkure पैकेट", cat:"नाश्ता", price:20, unit:"पैकेट", type:"piece"},
+
+  // ---- कोल्ड ड्रिंक / बेवरेज (Pepsi - Select से साइज़ चुनें, रेट अपने आप बदलेगी) ----
+  {id:83, name:"Pepsi", cat:"कोल्ड ड्रिंक", unit:"पीस", type:"piece", hasVariants:true, variants:[
+    {name:"Pepsi 250ml", price:20},
+    {name:"Pepsi 750ml", price:40},
+    {name:"Pepsi 1.25 Litre", price:60},
+    {name:"Pepsi 2.25 Litre", price:90}
+  ]},
+  {id:87, name:"Coca-Cola", cat:"कोल्ड ड्रिंक", unit:"पीस", type:"piece", hasVariants:true, variants:[
+    {name:"Coca-Cola 250ml", price:20},
+    {name:"Coca-Cola 750ml", price:40},
+    {name:"Coca-Cola 1.25 Litre", price:60}
+  ]},
+  {id:90, name:"Sprite", cat:"कोल्ड ड्रिंक", unit:"पीस", type:"piece", hasVariants:true, variants:[
+    {name:"Sprite 250ml", price:20},
+    {name:"Sprite 750ml", price:40}
+  ]},
+  {id:92, name:"Fanta", cat:"कोल्ड ड्रिंक", unit:"पीस", type:"piece", hasVariants:true, variants:[
+    {name:"Fanta 250ml", price:20},
+    {name:"Fanta 750ml", price:40}
+  ]},
+  {id:94, name:"Thums Up", cat:"कोल्ड ड्रिंक", unit:"पीस", type:"piece", hasVariants:true, variants:[
+    {name:"Thums Up 250ml", price:20},
+    {name:"Thums Up 750ml", price:40}
+  ]},
+  {id:96, name:"Limca 250ml", cat:"कोल्ड ड्रिंक", price:20, unit:"पीस", type:"piece"},
+  {id:97, name:"Mirinda 250ml", cat:"कोल्ड ड्रिंक", price:20, unit:"पीस", type:"piece"},
+  {id:98, name:"Maaza (आम) 250ml", cat:"कोल्ड ड्रिंक", price:20, unit:"पीस", type:"piece"},
+  {id:99, name:"Frooti 200ml", cat:"कोल्ड ड्रिंक", price:15, unit:"पीस", type:"piece"},
+  {id:100, name:"Real जूस 1 Litre", cat:"कोल्ड ड्रिंक", price:110, unit:"पीस", type:"piece"},
+  {id:101, name:"Bisleri पानी बोतल 1 Litre", cat:"कोल्ड ड्रिंक", price:20, unit:"पीस", type:"piece"},
+
+  // ---- सभी मसाले ----
+  {id:102, name:"हल्दी (साबुत) Turmeric Whole", cat:"मसाला", price:180, unit:"किलो", type:"weight"},
+  {id:103, name:"लाल मिर्च (साबुत) Whole Red Chilli", cat:"मसाला", price:240, unit:"किलो", type:"weight"},
+  {id:104, name:"काली मिर्च (Black Pepper)", cat:"मसाला", price:900, unit:"किलो", type:"weight"},
+  {id:105, name:"लौंग (Cloves)", cat:"मसाला", price:1000, unit:"किलो", type:"weight"},
+  {id:106, name:"इलायची (छोटी) Green Cardamom", cat:"मसाला", price:2200, unit:"किलो", type:"weight"},
+  {id:107, name:"दालचीनी (Cinnamon)", cat:"मसाला", price:400, unit:"किलो", type:"weight"},
+  {id:108, name:"तेजपत्ता (Bay Leaf)", cat:"मसाला", price:250, unit:"किलो", type:"weight"},
+  {id:109, name:"सौंफ (Fennel/Saunf)", cat:"मसाला", price:220, unit:"किलो", type:"weight"},
+  {id:110, name:"राई (Mustard Seeds)", cat:"मसाला", price:110, unit:"किलो", type:"weight"},
+  {id:111, name:"मेथी दाना (Fenugreek Seeds)", cat:"मसाला", price:130, unit:"किलो", type:"weight"},
+  {id:112, name:"हींग (Asafoetida/Hing)", cat:"मसाला", price:1800, unit:"किलो", type:"weight"},
+  {id:113, name:"अजवाइन (Carom Seeds)", cat:"मसाला", price:280, unit:"किलो", type:"weight"},
+  {id:114, name:"काला नमक (Kala Namak)", cat:"मसाला", price:60, unit:"किलो", type:"weight"},
+  {id:115, name:"चाट मसाला (Chaat Masala)", cat:"मसाला", price:280, unit:"किलो", type:"weight"},
+  {id:116, name:"सांभर मसाला (Sambar Masala)", cat:"मसाला", price:300, unit:"किलो", type:"weight"},
+  {id:117, name:"कसूरी मेथी (Kasuri Methi)", cat:"मसाला", price:400, unit:"किलो", type:"weight"},
+  {id:118, name:"अमचूर पाउडर (Amchur/Dry Mango Powder)", cat:"मसाला", price:220, unit:"किलो", type:"weight"},
+  {id:119, name:"MDH गरम मसाला पैकेट (100g)", cat:"मसाला", price:90, unit:"पीस", type:"piece"},
+  {id:120, name:"Everest हल्दी पाउडर पैकेट (100g)", cat:"मसाला", price:35, unit:"पीस", type:"piece"},
+  {id:121, name:"Everest मिर्च पाउडर पैकेट (100g)", cat:"मसाला", price:40, unit:"पीस", type:"piece"},
+
+  // ---- डेयरी उत्पाद (Blinkit जैसे ऐप की तरह) ----
+  {id:122, name:"अमूल दूध (Amul Milk)", cat:"डेयरी", unit:"पीस", type:"piece", hasVariants:true, variants:[
+    {name:"अमूल दूध पाउच (Amul Milk) 100ml — ₹10", price:10},
+    {name:"अमूल दूध पाउच (Amul Milk) 200ml — ₹20", price:20},
+    {name:"अमूल दूध पाउच (Amul Milk) 500ml — ₹30", price:30},
+    {name:"अमूल दूध पाउच (Amul Milk) 1 Litre — ₹58", price:58}
+  ]},
+  {id:123, name:"अमूल दही (Curd) 400g", cat:"डेयरी", price:40, unit:"पीस", type:"piece"},
+  {id:124, name:"अमूल पनीर (Paneer) 200g", cat:"डेयरी", price:90, unit:"पीस", type:"piece"},
+  {id:125, name:"अमूल मक्खन (Butter) 100g", cat:"डेयरी", price:55, unit:"पीस", type:"piece"},
+  {id:126, name:"अमूल घी (Ghee) 500ml", cat:"डेयरी", price:290, unit:"पीस", type:"piece"},
+  {id:127, name:"अमूल चीज़ स्लाइस (Cheese Slices)", cat:"डेयरी", price:120, unit:"पीस", type:"piece"},
+  {id:128, name:"आइसक्रीम कप (Ice Cream Cup)", cat:"डेयरी", price:40, unit:"पीस", type:"piece"},
+
+  // ---- पर्सनल केयर (Blinkit जैसे ऐप की तरह) ----
+  {id:129, name:"शैम्पू बोतल (Shampoo Bottle 180ml)", cat:"पर्सनल केयर", price:150, unit:"पीस", type:"piece"},
+  {id:130, name:"हेयर ऑयल (Hair Oil 200ml)", cat:"पर्सनल केयर", price:110, unit:"पीस", type:"piece"},
+  {id:131, name:"फेस वॉश (Face Wash)", cat:"पर्सनल केयर", price:120, unit:"पीस", type:"piece"},
+  {id:132, name:"क्रीम (Fair/Moisturizing Cream)", cat:"पर्सनल केयर", price:100, unit:"पीस", type:"piece"},
+  {id:133, name:"रेजर (Razor)", cat:"पर्सनल केयर", price:50, unit:"पीस", type:"piece"},
+  {id:134, name:"सैनिटरी पैड्स पैकेट", cat:"पर्सनल केयर", price:90, unit:"पैकेट", type:"piece"},
+  {id:135, name:"डियो/परफ्यूम स्प्रे (Deo Spray)", cat:"पर्सनल केयर", price:200, unit:"पीस", type:"piece"},
+  {id:136, name:"टूथब्रश (Toothbrush)", cat:"पर्सनल केयर", price:25, unit:"पीस", type:"piece"},
+  {id:137, name:"रुई (Cotton) पैकेट", cat:"पर्सनल केयर", price:35, unit:"पैकेट", type:"piece"},
+
+  // ---- सफाई / होम केयर (Blinkit जैसे ऐप की तरह) ----
+  {id:138, name:"हार्पिक (Toilet Cleaner)", cat:"घरेलू", price:95, unit:"पीस", type:"piece"},
+  {id:139, name:"फिनाइल (Phenyl)", cat:"घरेलू", price:60, unit:"पीस", type:"piece"},
+  {id:140, name:"विम बर्तन धोने का लिक्विड (Vim Dishwash Liquid)", cat:"घरेलू", price:110, unit:"पीस", type:"piece"},
+  {id:141, name:"सर्फ एक्सेल डिटर्जेंट (Surf Excel) 1kg", cat:"घरेलू", price:130, unit:"पीस", type:"piece"},
+  {id:142, name:"एरियल डिटर्जेंट (Ariel) 1kg", cat:"घरेलू", price:140, unit:"पीस", type:"piece"},
+  {id:143, name:"झाड़ू (Broom)", cat:"घरेलू", price:60, unit:"पीस", type:"piece"},
+  {id:144, name:"कूड़ेदान बैग (Garbage Bags Roll)", cat:"घरेलू", price:60, unit:"पीस", type:"piece"},
+  {id:145, name:"अल्युमिनियम फॉयल (Foil Roll)", cat:"घरेलू", price:80, unit:"पीस", type:"piece"},
+
+  // ---- बेबी केयर (Blinkit जैसे ऐप की तरह) ----
+  {id:146, name:"पैम्पर्स डायपर पैकेट (Diapers)", cat:"बेबी केयर", price:250, unit:"पैकेट", type:"piece"},
+  {id:147, name:"बेबी पाउडर (Baby Powder)", cat:"बेबी केयर", price:120, unit:"पीस", type:"piece"},
+  {id:148, name:"सेरेलैक (Cerelac)", cat:"बेबी केयर", price:220, unit:"पीस", type:"piece"},
+
+  // ---- अन्य ज़रूरी (Blinkit जैसे ऐप की तरह) ----
+  {id:149, name:"ब्रेड (Bread)", cat:"नाश्ता", price:45, unit:"पीस", type:"piece"},
+  {id:150, name:"सोया चंक्स (Soya Chunks)", cat:"राशन", price:60, unit:"पैकेट", type:"piece"},
+  {id:151, name:"पोहा (Poha) 500g", cat:"अनाज", price:40, unit:"पैकेट", type:"piece"},
+  {id:152, name:"सूजी/रवा (Suji/Rava)", cat:"अनाज", price:45, unit:"किलो", type:"weight"},
+  {id:153, name:"बेसन (Besan)", cat:"अनाज", price:90, unit:"किलो", type:"weight"},
+  {id:154, name:"कॉर्न फ्लेक्स (Corn Flakes)", cat:"नाश्ता", price:150, unit:"पीस", type:"piece"},
+  {id:155, name:"टमाटर सॉस (Tomato Ketchup)", cat:"राशन", price:40, unit:"पीस", type:"piece"},
+  {id:156, name:"आचार (Pickle) 200g", cat:"राशन", price:60, unit:"पीस", type:"piece"},
+];
+
+const cart = {}; // {id: qty}
+
+// ---------------- RENDER CATEGORY TABS ----------------
+const categories = ["सभी", ...new Set(products.map(p => p.cat))];
+const tabsDiv = document.getElementById("categoryTabs");
+let activeCat = "सभी";
+
+function renderTabs(){
+  tabsDiv.innerHTML = "";
+  categories.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "cat-btn" + (cat === activeCat ? " active" : "");
+    btn.textContent = cat;
+    btn.onclick = () => { activeCat = cat; renderTabs(); renderProducts(); };
+    tabsDiv.appendChild(btn);
+  });
+}
+
+// ---------------- RENDER PRODUCTS ----------------
+const grid = document.getElementById("productGrid");
+
+function renderProducts(){
+  const searchVal = document.getElementById("searchBox").value.trim().toLowerCase();
+  grid.innerHTML = "";
+
+  const filtered = products.filter(p => {
+    const matchCat = activeCat === "सभी" || p.cat === activeCat;
+    const matchSearch = p.name.toLowerCase().includes(searchVal);
+    return matchCat && matchSearch;
+  });
+
+  if(filtered.length === 0){
+    grid.innerHTML = "<p style='font-size:1.2rem;'>कोई सामान नहीं मिला।</p>";
+    return;
+  }
+
+  filtered.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    // ---- वैरिएंट (कंपनी/प्रकार) चुनने का Select बॉक्स ----
+    let variantSelectHtml = "";
+    let activePrice = p.price;
+    let activeLabel = p.name;
+    if(p.hasVariants){
+      const savedVariantIdx = cart[p.id] ? cart[p.id].variantIdx : 0;
+      activePrice = p.variants[savedVariantIdx] ? p.variants[savedVariantIdx].price : p.variants[0].price;
+      activeLabel = p.variants[savedVariantIdx] ? p.variants[savedVariantIdx].name : p.variants[0].name;
+      const options = p.variants.map((v, idx) =>
+        `<option value="${idx}" ${idx===savedVariantIdx?"selected":""}>${v.name} — ₹${v.price}/${p.unit}</option>`
+      ).join("");
+      variantSelectHtml = `
+        <label class="variant-label">👉 साइज़ / प्रकार चुनें:</label>
+        <select class="variant-select" data-variant-id="${p.id}">${options}</select>
+      `;
+    }
+
+    if(p.type === "weight"){
+      // छोटी इकाई (ग्राम/मिली) डिफ़ॉल्ट रखें ताकि 250g, 25g जैसी एंट्री आसान हो
+      const smallUnit = p.unit === "किलो" ? "ग्राम" : "मिली";
+      const bigUnit = p.unit; // किलो / लीटर
+      const savedUnit = cart[p.id] ? cart[p.id].displayUnit : smallUnit;
+      const savedDisplayVal = cart[p.id] ? cart[p.id].displayVal : "";
+
+      card.innerHTML = `
+        <h3>${p.name}</h3>
+        ${variantSelectHtml}
+        <div class="unit-price" data-price-for="${p.id}">₹${activePrice} / ${bigUnit} ${p.hasVariants ? `<span style="font-weight:400; font-size:0.9rem;">(${activeLabel})</span>` : ""}</div>
+        <div class="qty-row">
+          <label>मात्रा:</label>
+          <input type="number" min="0" step="any" placeholder="0" value="${savedDisplayVal}" data-id="${p.id}" class="qtyInput">
+          <select class="unit-select" data-unit-id="${p.id}">
+            <option value="${smallUnit}" ${savedUnit===smallUnit?"selected":""}>${smallUnit}</option>
+            <option value="${bigUnit}" ${savedUnit===bigUnit?"selected":""}>${bigUnit}</option>
+          </select>
+        </div>
+        <div class="qty-hint">जैसे: 250 ${smallUnit} या 2 ${bigUnit} लिखें</div>
+        <div class="line-total" data-total-for="${p.id}">कुल: ₹0</div>
+        <button class="add-btn" data-add="${p.id}">कार्ट में डालें</button>
+      `;
+    } else {
+      // piece-based: सिर्फ गिनती (1, 2, 3...)
+      const savedCount = cart[p.id] ? cart[p.id].qtyInBase : "";
+      card.innerHTML = `
+        <h3>${p.name}</h3>
+        ${variantSelectHtml}
+        <div class="unit-price" data-price-for="${p.id}">₹${activePrice} / ${p.unit} ${p.hasVariants ? `<span style="font-weight:400; font-size:0.9rem;">(${activeLabel})</span>` : ""}</div>
+        <div class="qty-row">
+          <label>कितने चाहिए:</label>
+          <input type="number" min="0" step="1" placeholder="0" value="${savedCount}" data-id="${p.id}" class="qtyInput qtyInputPiece">
+          <span class="qty-unit">${p.unit}</span>
+        </div>
+        <div class="line-total" data-total-for="${p.id}">कुल: ₹0</div>
+        <button class="add-btn" data-add="${p.id}">कार्ट में डालें</button>
+      `;
+    }
+    grid.appendChild(card);
+  });
+
+  // attach listeners
+  document.querySelectorAll(".qtyInput").forEach(inp => {
+    inp.addEventListener("input", () => updateLineTotal(inp));
+  });
+  document.querySelectorAll(".unit-select").forEach(sel => {
+    sel.addEventListener("change", () => {
+      const id = sel.dataset.unitId;
+      const inp = document.querySelector(`.qtyInput[data-id="${id}"]`);
+      updateLineTotal(inp);
+    });
+  });
+  document.querySelectorAll(".variant-select").forEach(sel => {
+    sel.addEventListener("change", () => {
+      const id = sel.dataset.variantId;
+      const product = products.find(p => p.id == id);
+      const variantIdx = parseInt(sel.value);
+      const variant = product.variants[variantIdx];
+      const priceDiv = document.querySelector(`[data-price-for="${id}"]`);
+      if(priceDiv){
+        priceDiv.innerHTML = `₹${variant.price} / ${product.unit} <span style="font-weight:400; font-size:0.9rem;">(${variant.name})</span>`;
+      }
+      const inp = document.querySelector(`.qtyInput[data-id="${id}"]`);
+      if(inp) updateLineTotal(inp);
+    });
+  });
+  document.querySelectorAll(".qtyInput").forEach(inp => updateLineTotal(inp));
+  document.querySelectorAll("[data-add]").forEach(btn => {
+    btn.addEventListener("click", () => addToCart(btn));
+  });
+}
+
+// किसी भी इनपुट (चाहे ग्राम हो, किलो हो, मिली हो, लीटर हो) को हमेशा
+// प्रोडक्ट के मूल यूनिट (किलो/लीटर या पीस) की मात्रा में बदलकर रेट × मात्रा निकालता है
+function computeLine(p, inputVal, chosenUnit, effectivePrice){
+  const price = (effectivePrice !== undefined) ? effectivePrice : p.price;
+  const qtyEntered = parseFloat(inputVal) || 0;
+  if(qtyEntered <= 0) return {qtyInBase:0, total:0, displayVal: inputVal, displayUnit: chosenUnit};
+
+  let qtyInBase = qtyEntered; // for piece items, base = piece count directly
+
+  if(p.type === "weight"){
+    const smallUnit = p.unit === "किलो" ? "ग्राम" : "मिली";
+    if(chosenUnit === smallUnit){
+      qtyInBase = qtyEntered / 1000; // ग्राम/मिली को किलो/लीटर में बदलें
+    } else {
+      qtyInBase = qtyEntered; // पहले से किलो/लीटर में है
+    }
+  }
+
+  const total = qtyInBase * price;
+  return {qtyInBase, total, displayVal: inputVal, displayUnit: chosenUnit};
+}
+
+// चुने गए वैरिएंट (कंपनी/प्रकार) का index और उसकी रेट/नाम निकालता है
+function getSelectedVariant(product, id){
+  if(!product.hasVariants) return {price: product.price, name: product.name, idx: null};
+  const sel = document.querySelector(`.variant-select[data-variant-id="${id}"]`);
+  const idx = sel ? parseInt(sel.value) : 0;
+  const v = product.variants[idx];
+  return {price: v.price, name: v.name, idx};
+}
+
+function updateLineTotal(inp){
+  const id = inp.dataset.id;
+  const product = products.find(p => p.id == id);
+  let chosenUnit = product.unit;
+  if(product.type === "weight"){
+    const unitSel = document.querySelector(`.unit-select[data-unit-id="${id}"]`);
+    chosenUnit = unitSel ? unitSel.value : product.unit;
+  }
+  const variant = getSelectedVariant(product, id);
+  const result = computeLine(product, inp.value, chosenUnit, variant.price);
+  const totalDiv = document.querySelector(`[data-total-for="${id}"]`);
+  if(totalDiv) totalDiv.textContent = `कुल: ₹${result.total.toFixed(2)}`;
+}
+
+function addToCart(btn){
+  const id = btn.dataset.add;
+  const product = products.find(p => p.id == id);
+  const inp = document.querySelector(`.qtyInput[data-id="${id}"]`);
+  let chosenUnit = product.unit;
+  if(product.type === "weight"){
+    const unitSel = document.querySelector(`.unit-select[data-unit-id="${id}"]`);
+    chosenUnit = unitSel ? unitSel.value : product.unit;
+  }
+  const variant = getSelectedVariant(product, id);
+  const result = computeLine(product, inp.value, chosenUnit, variant.price);
+
+  if(result.qtyInBase <= 0){
+    alert("कृपया पहले मात्रा (quantity) लिखें।");
+    return;
+  }
+  result.variantIdx = variant.idx;
+  result.variantName = variant.name;
+  cart[id] = result; // {qtyInBase, total, displayVal, displayUnit, variantIdx, variantName}
+  btn.textContent = "✔ जोड़ दिया गया";
+  btn.classList.add("added");
+  setTimeout(() => {
+    btn.textContent = "कार्ट में डालें";
+    btn.classList.remove("added");
+  }, 1200);
+  updateCartBar();
+}
+
+function updateCartBar(){
+  const ids = Object.keys(cart).filter(id => cart[id] && cart[id].qtyInBase > 0);
+  const summary = document.getElementById("cartSummary");
+  if(ids.length === 0){
+    summary.textContent = "🛒 कार्ट खाली है";
+    return;
+  }
+  let total = 0;
+  ids.forEach(id => { total += cart[id].total; });
+  summary.textContent = `🛒 ${ids.length} सामान चुने गए — कुल ₹${total.toFixed(2)}`;
+}
+
+document.getElementById("searchBox").addEventListener("input", renderProducts);
+
+renderTabs();
+renderProducts();
+
+// ---------------- ORDER MODAL ----------------
+const orderModal = document.getElementById("orderModal");
+const orderFormView = document.getElementById("orderFormView");
+const successView = document.getElementById("successView");
+
+function formatQtyLabel(product, entry){
+  if(product.type === "piece"){
+    return `${entry.qtyInBase} ${product.unit}`;
+  }
+  return `${entry.displayVal} ${entry.displayUnit}`;
+}
+
+// अगर वैरिएंट (कंपनी/प्रकार) चुना गया है तो उसका नाम दिखाएं, वरना प्रोडक्ट का सामान्य नाम
+function formatProductName(product, entry){
+  if(product.hasVariants && entry.variantName){
+    return entry.variantName;
+  }
+  return product.name;
+}
+
+// ---------------- DELIVERY CHARGE + GST CALCULATION ----------------
+// नियम:
+// - 1 किलोमीटर के दायरे में डिलीवरी फ्री
+// - उसके बाद ₹30 प्रति किलोमीटर चार्ज
+// - GST ₹5 से ₹10 तक (सामान ज्यादा हो तो GST/किमी चार्ज कम रखें)
+// - अगर सामान का कुल बिल ₹100 से कम है, तो भी डिलीवरी चार्ज और GST दोनों लगेंगे
+function calculateDelivery(distanceKm, cartTotal){
+  const dist = parseFloat(distanceKm) || 0;
+
+  if(dist <= 1){
+    return {deliveryCharge:0, gst:0, note:"1 KM के दायरे में डिलीवरी फ्री है ✅"};
+  }
+
+  const chargeableKm = dist - 1; // पहला 1 km फ्री
+  let deliveryCharge = Math.ceil(chargeableKm) * 30;
+
+  // GST ₹5-10 — सामान/बिल ज्यादा हो तो GST कम रखें (जैसे बताया गया)
+  let gst;
+  if(cartTotal >= 500){
+    gst = 5;
+  } else if(cartTotal >= 200){
+    gst = 7;
+  } else {
+    gst = 10;
+  }
+
+  return {
+    deliveryCharge,
+    gst,
+    note: `दूरी: ${dist} KM (1 KM फ्री के बाद ${chargeableKm.toFixed(1)} KM चार्जेबल)`
+  };
+}
+
+function updateDeliveryInfoBox(){
+  const distInput = document.getElementById("custDistance");
+  const box = document.getElementById("deliveryInfoBox");
+  const dist = distInput.value;
+
+  const ids = Object.keys(cart).filter(id => cart[id] && cart[id].qtyInBase > 0);
+  let cartTotal = 0;
+  ids.forEach(id => { cartTotal += cart[id].total; });
+
+  if(!dist || parseFloat(dist) <= 0){
+    box.innerHTML = "";
+    return;
+  }
+
+  const d = calculateDelivery(dist, cartTotal);
+  const grandTotal = cartTotal + d.deliveryCharge + d.gst;
+
+  box.innerHTML = `
+    <div><span>सामान का कुल</span><span>₹${cartTotal.toFixed(2)}</span></div>
+    <div><span>डिलीवरी चार्ज</span><span>₹${d.deliveryCharge.toFixed(2)}</span></div>
+    <div><span>GST</span><span>₹${d.gst.toFixed(2)}</span></div>
+    <div class="grand-total"><span>कुल भुगतान</span><span>₹${grandTotal.toFixed(2)}</span></div>
+    <div style="font-size:0.9rem; font-weight:500; margin-top:6px;">${d.note}</div>
+  `;
+}
+
+document.getElementById("custDistance").addEventListener("input", updateDeliveryInfoBox);
+
+// Payment method toggle (COD / UPI)
+document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
+  radio.addEventListener("change", () => {
+    const upiBox = document.getElementById("upiBox");
+    upiBox.style.display = document.querySelector('input[name="payMethod"]:checked').value === "UPI" ? "block" : "none";
+  });
+});
+
+document.getElementById("openOrderBtn").addEventListener("click", () => {
+  const ids = Object.keys(cart).filter(id => cart[id] && cart[id].qtyInBase > 0);
+  if(ids.length === 0){
+    alert("पहले कम से कम एक सामान चुनें और मात्रा लिखें।");
+    return;
+  }
+  const listDiv = document.getElementById("orderItemsList");
+  listDiv.innerHTML = "";
+  let total = 0;
+  ids.forEach(id => {
+    const product = products.find(p => p.id == id);
+    const lineTotal = cart[id].total;
+    total += lineTotal;
+    const row = document.createElement("div");
+    row.innerHTML = `<span>${formatProductName(product, cart[id])} (${formatQtyLabel(product, cart[id])})</span><span>₹${lineTotal.toFixed(2)}</span>`;
+    listDiv.appendChild(row);
+  });
+  const totalRow = document.createElement("div");
+  totalRow.className = "order-total";
+  totalRow.innerHTML = `<span>कुल राशि</span><span>₹${total.toFixed(2)}</span>`;
+  listDiv.appendChild(totalRow);
+
+  orderFormView.style.display = "block";
+  successView.classList.remove("open");
+  orderModal.classList.add("open");
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  orderModal.classList.remove("open");
+});
+
+document.getElementById("confirmOrderBtn").addEventListener("click", () => {
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+  const distance = document.getElementById("custDistance").value.trim();
+  const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
+
+  if(!name || !phone || !address){
+    alert("कृपया नाम, मोबाइल नंबर और पता — सभी भरें।");
+    return;
+  }
+  if(!/^\d{10}$/.test(phone)){
+    alert("कृपया सही 10 अंकों का मोबाइल नंबर लिखें।");
+    return;
+  }
+  if(!distance || parseFloat(distance) <= 0){
+    alert("कृपया दुकान से दूरी (KM में) लिखें।");
+    return;
+  }
+
+  // Build order message for the owner (WhatsApp link)
+  const ids = Object.keys(cart).filter(id => cart[id] && cart[id].qtyInBase > 0);
+  let msg = `नया ऑर्डर - Arun Kirana Store%0A`;
+  msg += `ग्राहक: ${name}%0A`;
+  msg += `मोबाइल: ${phone}%0A`;
+  msg += `पता: ${address}%0A`;
+  msg += `दूरी: ${distance} KM%0A`;
+  msg += `भुगतान: ${payMethod === "COD" ? "Cash on Delivery" : "UPI"}%0A%0A`;
+  let total = 0;
+  ids.forEach(id => {
+    const product = products.find(p => p.id == id);
+    const lineTotal = cart[id].total;
+    total += lineTotal;
+    msg += `${formatProductName(product, cart[id])} - ${formatQtyLabel(product, cart[id])} - ₹${lineTotal.toFixed(2)}%0A`;
+  });
+  const d = calculateDelivery(distance, total);
+  const grandTotal = total + d.deliveryCharge + d.gst;
+  msg += `%0Aसामान का कुल: ₹${total.toFixed(2)}%0A`;
+  msg += `डिलीवरी चार्ज: ₹${d.deliveryCharge.toFixed(2)}%0A`;
+  msg += `GST: ₹${d.gst.toFixed(2)}%0A`;
+  msg += `कुल भुगतान: ₹${grandTotal.toFixed(2)}`;
+
+  // Open WhatsApp to owner's number with prefilled order message
+  window.open(`https://wa.me/919793195778?text=${msg}`, "_blank");
+
+  orderFormView.style.display = "none";
+  successView.classList.add("open");
+
+  // clear cart
+  Object.keys(cart).forEach(k => delete cart[k]);
+  updateCartBar();
+  renderProducts();
+});
+
+document.getElementById("closeSuccessBtn").addEventListener("click", () => {
+  orderModal.classList.remove("open");
+  document.getElementById("custName").value = "";
+  document.getElementById("custPhone").value = "";
+  document.getElementById("custAddress").value = "";
+  document.getElementById("custDistance").value = "";
+  document.getElementById("deliveryInfoBox").innerHTML = "";
+  document.querySelector('input[name="payMethod"][value="COD"]').checked = true;
+  document.getElementById("upiBox").style.display = "none";
+});
+
+// ---------------- RATINGS ----------------
+let reviews = [
+  {name:"राजेश कुमार", stars:5, text:"बहुत अच्छी दुकान है, सामान ताज़ा मिलता है।"},
+  {name:"सुनीता देवी", stars:5, text:"घर बैठे डिलीवरी मिल जाती है, बहुत सुविधा है।"},
+  {name:"मोहन लाल", stars:4, text:"दाम भी सही हैं और मालिक बहुत अच्छे से बात करते हैं।"}
+];
+let selectedStars = 0;
+
+const starInput = document.getElementById("starInput");
+starInput.querySelectorAll("span").forEach(star => {
+  star.addEventListener("click", () => {
+    selectedStars = parseInt(star.dataset.val);
+    highlightStars(selectedStars);
+  });
+});
+
+function highlightStars(n){
+  starInput.querySelectorAll("span").forEach(s => {
+    s.classList.toggle("filled", parseInt(s.dataset.val) <= n);
+  });
+}
+
+function renderReviews(){
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  reviews.slice().reverse().forEach(r => {
+    const div = document.createElement("div");
+    div.className = "review-item";
+    div.innerHTML = `
+      <div class="stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</div>
+      <div class="name">${r.name}</div>
+      <div class="text">${r.text}</div>
+    `;
+    list.appendChild(div);
+  });
+
+  const avg = (reviews.reduce((a,b) => a + b.stars, 0) / reviews.length).toFixed(1);
+  document.getElementById("avgText").textContent = `${avg} / 5 — ${reviews.length} रेटिंग्स के आधार पर`;
+  const fullStars = Math.round(avg);
+  document.getElementById("avgStars").textContent = "★".repeat(fullStars) + "☆".repeat(5-fullStars);
+}
+
+document.getElementById("submitReviewBtn").addEventListener("click", () => {
+  const name = document.getElementById("reviewName").value.trim();
+  const text = document.getElementById("reviewText").value.trim();
+  if(!name || !text || selectedStars === 0){
+    alert("कृपया नाम, रेटिंग (स्टार) और अपना अनुभव — सभी भरें।");
+    return;
+  }
+  reviews.push({name, stars: selectedStars, text});
+  document.getElementById("reviewName").value = "";
+  document.getElementById("reviewText").value = "";
+  selectedStars = 0;
+  highlightStars(0);
+  renderReviews();
+});
+
+renderReviews();
+</script>
+
+</body>
+</html>
